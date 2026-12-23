@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.firebase-rtdb-rules",
+  "patterns": [
+    { "include": "#rule-expression" },
+    { "include": "#property" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#constant" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "rule-expression": {
+      "name": "meta.embedded.expression.firebase-rtdb",
+      "begin": "(\"(?:\\.(?:read|write|validate))\")([ \\t]*)(:)([ \\t]*)(\")",
+      "beginCaptures": {
+        "1": { "name": "support.type.property-name.firebase-rtdb" },
+        "3": { "name": "punctuation.separator.key-value.json" },
+        "5": { "name": "punctuation.definition.string.begin.json" }
+      },
+      "end": "(?<!\\\\)\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.json" }
+      },
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.firebase-rtdb",
+          "match": "//.*$"
+        },
+        {
+          "name": "string.quoted.single.firebase-rtdb",
+          "begin": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.firebase-rtdb" }
+          },
+          "end": "(?<!\\\\)'",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.firebase-rtdb" }
+          }
+        },
+        {
+          "name": "variable.other.wildcard.firebase-rtdb",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "support.function.firebase-rtdb",
+          "match": "\\b(?:child|val|exists|parent|hasChild|hasChildren|getPriority|isNumber|isString|isBoolean|isList|isMap)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.variable.firebase-rtdb",
+          "match": "\\b(?:auth|data|newData|root|now|query)\\b"
+        },
+        {
+          "name": "constant.language.firebase-rtdb",
+          "match": "\\b(?:true|false|null)\\b"
+        },
+        {
+          "name": "constant.numeric.firebase-rtdb",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        },
+        {
+          "name": "keyword.operator.firebase-rtdb",
+          "match": "===|!==|==|!=|<=|>=|&&|\\|\\||[=!<>+*/%-]"
+        },
+        {
+          "name": "punctuation.section.group.firebase-rtdb",
+          "match": "[()\\[\\]{}.,]"
+        }
+      ]
+    },
+    "property": {
+      "name": "support.type.property-name.json",
+      "match": "\"(?:[^\"\\\\]|\\\\.)*\"(?=[ \\t]*:)"
+    },
+    "string": {
+      "name": "string.quoted.double.json",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.json" }
+      },
+      "end": "(?<!\\\\)\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.json" }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.json",
+          "match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9A-Fa-f]{4})"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.json",
+      "match": "-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    "constant": {
+      "name": "constant.language.json",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.key-value.json",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.array.json",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.mapping.json",
+          "match": "[{}\\[\\]]"
+        }
+      ]
+    }
+  }
+}

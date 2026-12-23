@@ -1,0 +1,79 @@
+{
+  "rules": {
+    ".read": "
+      // Query-aware access using authentication and a numeric limit.
+      auth != null &&
+      query.orderByChild === 'createdAt' &&
+      query.limitToFirst <= 100
+    ",
+    ".write": "
+      auth != null &&
+      (!data.exists() ||
+        data.child('ownerId').val() === auth.uid) &&
+      newData.child('ownerId').val() === auth.uid
+    ",
+    "records": {
+      "$recordId": {
+        ".read": "
+          auth != null &&
+          (
+            data.child('ownerId').val() === auth.uid ||
+            root.child('settings').child('public').val() === true
+          )
+        ",
+        ".write": "
+          auth != null &&
+          data.parent().hasChild('ownerId') &&
+          data.parent().child('ownerId').val() === auth.uid &&
+          newData.exists()
+        ",
+        ".validate": "
+          // Nested calls, arrays, booleans, null, and arithmetic operators.
+          newData.hasChildren(['title', 'amount', 'enabled', 'updatedAt']) &&
+          newData.child('title').isString() &&
+          newData.child('title').val() !== '' &&
+          newData.child('amount').isNumber() &&
+          newData.child('amount').val() >= 0 &&
+          newData.child('amount').val() + 2 * 3 / 2 - 1 > 0 &&
+          newData.child('amount').val() % 1 === 0 &&
+          newData.child('enabled').isBoolean() &&
+          (newData.child('enabled').val() === true ||
+            newData.child('enabled').val() === false) &&
+          (newData.getPriority() === null ||
+            newData.getPriority() >= 0) &&
+          data.parent().exists() &&
+          newData.child('title').val() == data.child('title').val() &&
+          newData.child('title').val() !== 'blocked' &&
+          data.child('title').val() != 'reserved' &&
+          newData.child('amount').val() < 10000 &&
+          newData.child('updatedAt').val() <= now
+        ",
+        ".indexOn": ["createdAt", "ownerId"],
+        "fields": {
+          "$field": {
+            ".validate": "
+              // Wildcard references and additional recognized type checks.
+              $field !== 'system' &&
+              (
+                newData.isList() ||
+                newData.isMap() ||
+                newData.hasChild('value') ||
+                newData.hasChildren(['value', 'updatedAt']) ||
+                newData.child('value').isNumber()
+              )
+            "
+          }
+        }
+      }
+    },
+    "profiles": {
+      "$userId": {
+        ".validate": "
+          auth != null &&
+          $userId === auth.uid &&
+          now > 0
+        "
+      }
+    }
+  }
+}

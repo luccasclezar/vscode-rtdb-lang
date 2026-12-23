@@ -1,0 +1,42 @@
+{
+  "name": "firebase-rtdb-rules",
+  "displayName": "Firebase RTDB Rules",
+  "description": "Language support for Firebase Realtime Database Security Rules.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "firebase-rtdb-rules",
+        "aliases": [
+          "Firebase RTDB Rules",
+          "firebase-rtdb-rules"
+        ],
+        "extensions": [
+          ".rtdbrules"
+        ],
+        "filenames": [
+          "database_rules.json",
+          "database.rules.json"
+        ],
+        "filenamePatterns": [
+          "*.rtdb.rules.json"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "firebase-rtdb-rules",
+        "scopeName": "source.firebase-rtdb-rules",
+        "path": "./syntaxes/firebase-rtdb.tmLanguage.json"
+      }
+    ]
+  }
+}
